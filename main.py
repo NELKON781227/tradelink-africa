@@ -87,13 +87,14 @@ import requests as rq
 def _sync_get_3_actors(coin="USDC"):
     db=load_db(); actors=db.setdefault("stellarActors",{})
     if not all(k in actors for k in ("issuer","buyer","offramp")):
+        em={"issuer":os.getenv("STELLAR_ISSUER_SEC",""),"buyer":os.getenv("STELLAR_BUYER_SEC",""),"offramp":os.getenv("STELLAR_OFFRAMP_SEC","")}
         for role in ("issuer","buyer","offramp"):
-            kp=Keypair.random(); actors[role]={"pub":kp.public_key,"sec":kp.secret}
+            kp=Keypair.from_secret(em[role].strip()) if em[role].strip() else Keypair.random(); actors[role]={"pub":kp.public_key,"sec":kp.secret}
         save_db(db)
     issuer=Keypair.from_secret(actors["issuer"]["sec"]); buyer=Keypair.from_secret(actors["buyer"]["sec"]); offramp=Keypair.from_secret(actors["offramp"]["sec"]); asset=Asset(coin,issuer.public_key); server=SyncServer(STELLAR_HORIZON_URL)
     for kp in (issuer,buyer,offramp):
         try: server.load_account(kp.public_key)
-        except Exception: rq.get(STELLAR_FRIENDBOT_URL,params={"addr":kp.public_key},timeout=4)
+        except Exception: rq.get(STELLAR_FRIENDBOT_URL,params={"addr":kp.public_key},timeout=20)
     for holder in (buyer,offramp):
         acct=server.load_account(holder.public_key)
         if not any(b.get("asset_code")==coin and b.get("asset_issuer")==issuer.public_key for b in acct.raw_data.get("balances",[])):
@@ -121,7 +122,7 @@ async def get_3_actors(coin: str = "USDC") -> Dict[str, Any]:
     buyer = Keypair.from_secret(actors["buyer"]["sec"])
     offramp = Keypair.from_secret(actors["offramp"]["sec"])
     asset = Asset(coin, issuer.public_key)
-    async with httpx.AsyncClient(timeout=4.0) as hc:
+    async with httpx.AsyncClient(timeout=20.0) as hc:
         async with ServerAsync(STELLAR_HORIZON_URL, client=AiohttpClient()) as server:
             for kp in (issuer, buyer, offramp):
                 try:

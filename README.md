@@ -31,7 +31,7 @@ Our live deployment connects directly to the **Stellar Testnet (`https://stellar
   `c8269d0852185acb7608b1ec4cb1b2f4ec5f3c6e7b1912525653fd9428878ca4`  
   [View on Stellar Expert (Testnet)](https://stellar.expert)
 * **M2 Final Balance Payout (`Payment` — `$105,000.00 USDC`):**  
-  `3f2ddd5c1fe40881d0932e64e7d426529f9b1d333f5fecccf6761a62a143f47d`  
+  `47b14b76df3ed9ce714b6c7c61f21d4b34c7590a9a0949dcc9a7057c4f7419a2`  
   [View on Stellar Expert (Testnet)](https://stellar.expert)
 
 ---
