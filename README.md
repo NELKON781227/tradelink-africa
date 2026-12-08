@@ -16,23 +16,23 @@
 ---
 
 ## 2. Live Verified Stellar Testnet Proof
-Our live deployment connects directly to the **Stellar Testnet (`https://stellar.org`)** and produces verifiable on-ledger transactions with SHA-256 document hash memos (`HashMemo`) and tranche settlement tags (`TLA_M1`, `TLA_CLEARING`, `TLA_FREIGHT`, `TLA_M2`):
+Our live deployment connects directly to the **Stellar Testnet (`horizon-testnet.stellar.org`)** and produces verifiable on-ledger transactions with SHA-256 document hash memos (`HashMemo`) and tranche settlement tags (`TLA_M1`, `TLA_CLEARING`, `TLA_FREIGHT`, `TLA_M2`):
 
-* **Live Escrow Lock (`CreateClaimableBalance` — `$198,125.36 USDC`):**  
+* **Live Escrow Lock (`CreateClaimableBalance` - `$198,125.36 USDC` | Deal `ESC-UG-48341`):**  
   `ed490f46b95f49330640110997704b1649509231d06f9e38e205bce53eb1c930`  
   [View on Stellar Expert (Testnet)](https://stellar.expert/explorer/testnet/tx/ed490f46b95f49330640110997704b1649509231d06f9e38e205bce53eb1c930)
-* **M1 Factory Deposit Payout (`Payment` — `$45,000.00 USDC`):**  
-  `ef9a6874a65ba3eb751deadbefd6ae204682ae5628c446dab781b8fa64bd285c`  
-  [View on Stellar Expert (Testnet)](https://stellar.expert/explorer/testnet/tx/ef9a6874a65ba3eb751deadbefd6ae204682ae5628c446dab781b8fa64bd285c)
-* **Clearing Agent Port Handover Payout (`Payment` — `$350.00 USDC`):**  
-  `464a3bbbec9b45d2b8a729ed3378cd7b77f7acb93c26c2c88eb89e306adb36428`  
-  [View on Stellar Expert (Testnet)](https://stellar.expert/explorer/testnet/tx/)
-* **Carrier Freight Settlement (`Payment` — `$600.00 USDC`):**  
-  `c8269d0852185acb7608b1ec4cb1b2f4ec5f3c6e7b1912525653fd9428878ca4`  
-  [View on Stellar Expert (Testnet)](https://stellar.expert/explorer/testnet/tx/c8269d0852185acb7608b1ec4cb1b2f4ec5f3c6e7b1912525653fd9428878ca4)
-* **M2 Final Balance Payout (`Payment` — `$105,000.00 USDC`):**  
-  `47b14b76df3ed9ce714b6c7c61f21d4b34c7590a9a0949dcc9a7057c4f7419a2`  
-  [View on Stellar Expert (Testnet)](https://stellar.expert/explorer/testnet/tx/47b14b76df3ed9ce714b6c7c61f21d4b34c7590a9a0949dcc9a7057c4f7419a2)
+* **M1 Factory Deposit Payout (`Payment` - `$150,000.00 USDC` | Deal `ESC-UG-95177`):**  
+  `5d85e2e38c9cc63bc4b78ba77068b7d9ed5948d1b69568e7a2c8ccaf197adfbe`  
+  [View on Stellar Expert (Testnet)](https://stellar.expert/explorer/testnet/tx/5d85e2e38c9cc63bc4b78ba77068b7d9ed5948d1b69568e7a2c8ccaf197adfbe)
+* **Clearing Agent Handover Payout (`Payment` - `$250.00 USDC` | Deal `ESC-UG-95177`):**  
+  `652aa5144ad6f4fd05fc34626cbe22dde194bf58528652bdc076ec6c7d4ffd4a`  
+  [View on Stellar Expert (Testnet)](https://stellar.expert/explorer/testnet/tx/652aa5144ad6f4fd05fc34626cbe22dde194bf58528652bdc076ec6c7d4ffd4a)
+* **Carrier Freight Settlement (`Payment` - `$3,000.00 USDC` | Deal `ESC-UG-95177`):**  
+  `c7ba16bd0965ff09f7d321e9bffd85a76f344ca4d3b2e9d6f1d01d4b1ff09116`  
+  [View on Stellar Expert (Testnet)](https://stellar.expert/explorer/testnet/tx/c7ba16bd0965ff09f7d321e9bffd85a76f344ca4d3b2e9d6f1d01d4b1ff09116)
+* **M2 Final Balance Payout (`Payment` - `$350,000.00 USDC` | Deal `ESC-UG-95177`):**  
+  `eb029afc519e68652b223b81a76733b22c34e9fba33bb46c6ddd96494ca2c18f`  
+  [View on Stellar Expert (Testnet)](https://stellar.expert/explorer/testnet/tx/eb029afc519e68652b223b81a76733b22c34e9fba33bb46c6ddd96494ca2c18f)
 
 ---
 
