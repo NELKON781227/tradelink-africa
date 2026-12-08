@@ -2,7 +2,7 @@ import os, io, json, time, base64, hashlib, secrets, asyncio, random
 from datetime import datetime, timezone
 from typing import Dict, Any, Optional
 import httpx, qrcode, uvicorn
-from fastapi import FastAPI, Header, HTTPException, Depends
+from fastapi import FastAPI, Header, HTTPException, Depends, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -493,11 +493,17 @@ def export_csv(s: dict = Depends(get_session)):
     return HTMLResponse('\n'.join(lines), media_type='text/csv')
 
 @app.get("/doc/{doc_type}/{ref}", response_class=HTMLResponse)
-def render_document(doc_type: str, ref: str):
+def render_document(doc_type: str, ref: str, request: Request, d: str = ""):
     db = load_db()
-    rec = next((x for x in db["escrowDeals"] if x["dealId"] == ref), None) or next((x for x in db["invoices"] if x["invoiceId"] == ref), None) or {"ref": ref}
+    rec = next((x for x in db["escrowDeals"] if x["dealId"] == ref), None) or next((x for x in db["invoices"] if x["invoiceId"] == ref), None)
+    if not rec and d:
+        try: rec = json.loads(base64.urlsafe_b64decode(d.encode()).decode())
+        except Exception: rec = {"ref": ref}
+    if not rec: rec = {"ref": ref}
+    snap = base64.urlsafe_b64encode(json.dumps({k: rec[k] for k in ("dealId","importerOrg","importerTin","countryCode","fxRate","currency","supplierName","supplierBank","supplierAccount","goodsDesc","incoterm","assignedCarrier","prnNumber","fdn","goodsUsd","cifUsd","totalTaxUsd","vatUsd","totalLockUsd","totalUsd","settlementCoin","stellarTxHash","docHash","ts","buckets") if k in rec}).encode()).decode()
+    base = str(request.base_url).rstrip("/").replace("http://", "https://") if "onrender.com" in str(request.base_url) else str(request.base_url).rstrip("/")
     buf = io.BytesIO()
-    qrcode.make(f"{APP_URL}/doc/{doc_type}/{ref}").save(buf, format="PNG")
+    qrcode.make(f"{base}/doc/{doc_type}/{ref}?d={snap}").save(buf, format="PNG")
     b64 = base64.b64encode(buf.getvalue()).decode()
     fx, cur = float(rec.get("fxRate", 3680.0)), str(rec.get("currency", "UGX"))
     g_usd = float(rec.get("goodsUsd", rec.get("amountUsd", 0)))
