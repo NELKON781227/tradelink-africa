@@ -1,7 +1,7 @@
 # TradeLink Africa
 ### Non-Custodial Cross-Border Trade Clearing, Anti-Counterfeit Passports & Regulatory Tax OS on the Stellar Network
 
-**Live Prototype:** [https://onrender.com](https://onrender.com)  
+**Live Prototype:** [https://tradelink-africa.onrender.com](https://tradelink-africa.onrender.com)  
 **Target Markets:** Uganda (UGX), Kenya (KES), Tanzania (TZS), Rwanda (RWF), DR Congo (CDF), South Sudan (SSP)
 
 ---
@@ -20,19 +20,19 @@ Our live deployment connects directly to the **Stellar Testnet (`https://stellar
 
 * **Live Escrow Lock (`CreateClaimableBalance` — `$198,125.36 USDC`):**  
   `ed490f46b95f49330640110997704b1649509231d06f9e38e205bce53eb1c930`  
-  [View on Stellar Expert (Testnet)](https://stellar.expert)
+  [View on Stellar Expert (Testnet)](https://stellar.experted490f46b95f49330640110997704b1649509231d06f9e38e205bce53eb1c930)
 * **M1 Factory Deposit Payout (`Payment` — `$45,000.00 USDC`):**  
   `ef9a6874a65ba3eb751deadbefd6ae204682ae5628c446dab781b8fa64bd285c`  
-  [View on Stellar Expert (Testnet)](https://stellar.expert)
+  [View on Stellar Expert (Testnet)](https://stellar.expertef9a6874a65ba3eb751deadbefd6ae204682ae5628c446dab781b8fa64bd285c)
 * **Clearing Agent Port Handover Payout (`Payment` — `$350.00 USDC`):**  
   `464a3bbbec9b45d2b8a729ed3378cd7b77f7acb93c26c2c88eb89e306adb36428`  
   [View on Stellar Expert (Testnet)](https://stellar.expert)
 * **Carrier Freight Settlement (`Payment` — `$600.00 USDC`):**  
   `c8269d0852185acb7608b1ec4cb1b2f4ec5f3c6e7b1912525653fd9428878ca4`  
-  [View on Stellar Expert (Testnet)](https://stellar.expert)
+  [View on Stellar Expert (Testnet)](https://stellar.expertc8269d0852185acb7608b1ec4cb1b2f4ec5f3c6e7b1912525653fd9428878ca4)
 * **M2 Final Balance Payout (`Payment` — `$105,000.00 USDC`):**  
   `47b14b76df3ed9ce714b6c7c61f21d4b34c7590a9a0949dcc9a7057c4f7419a2`  
-  [View on Stellar Expert (Testnet)](https://stellar.expert)
+  [View on Stellar Expert (Testnet)](https://stellar.expert47b14b76df3ed9ce714b6c7c61f21d4b34c7590a9a0949dcc9a7057c4f7419a2)
 
 ---
 
@@ -81,5 +81,5 @@ uvicorn main:app --host 0.0.0.0 --port 3000
 
 ### Environment Variables
 * `PORT`: Server port (default `3000`)
-* `APP_URL`: Public base URL for scannable QR verification links (`https://onrender.com`)
+* `APP_URL`: Public base URL for scannable QR verification links (`https://tradelink-africa.onrender.com`)
 * `ADMIN_MASTER_PIN`: Master PIN for Level 6 Owner Console
